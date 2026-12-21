@@ -174,8 +174,9 @@
     <div class="notice">
       <h2>등록 전에 꼭 확인해주세요</h2>
       <ul>
+        <li><b>목표 등록과 수정은 12월 31일(목)까지</b>예요.</li>
         <li><b>시작하면 목표를 바꿀 수 없어요.</b> 12주 동안 끌고 갈 수 있는 목표로 정해주세요.</li>
-        <li><b>수정하려면</b> 위쪽 <b>모두의 목표</b> 탭 → 내 카드의 <b>내 목표 수정</b> 버튼을 눌러주세요. 1월 3일(일)까지만 가능해요.</li>
+        <li><b>수정하려면</b> 위쪽 <b>모두의 목표</b> 탭 → 내 카드의 <b>내 목표 수정</b> 버튼을 눌러주세요.</li>
         <li><b>인증방법 가이드</b>를 꼭 읽고 시작해주세요.</li>
       </ul>
     </div>
@@ -247,7 +248,7 @@
   <div id="done">
     <div class="big">🎉</div>
     <h2 id="doneTitle">등록 완료!</h2>
-    <p>목표가 잘 접수됐어요.<br>수정하려면 모두의 목표 → 내 목표 수정을 눌러주세요.<br>(1월 3일까지 가능)<br>1월 4일에 만나요!</p>
+    <p>목표가 잘 접수됐어요.<br>수정하려면 모두의 목표 → 내 목표 수정을 눌러주세요.<br>(12월 31일까지 가능)<br>1월 4일에 만나요!</p>
     <button type="button" class="submit" id="doneListBtn">모두의 목표 보러가기</button>
   </div>
 
@@ -451,7 +452,7 @@ submitBtn.onclick = async function(){
     if(out.result === "locked"){
       submitBtn.disabled = false;
       submitBtn.textContent = isEdit ? "수정 저장하기" : "목표 등록하기";
-      return fail("이미 등록된 이름이에요. 16기가 시작돼서 목표를 바꿀 수 없어요. 문의는 방장(정혜)에게 해주세요!");
+      return fail("이미 등록된 이름이에요. 수정 기한(12월 31일)이 지나서 목표를 바꿀 수 없어요. 문의는 방장(정혜)에게 해주세요!");
     }
     if(out.result !== "ok") throw new Error(out.message || "저장 실패");
     document.getElementById("doneTitle").textContent = isEdit ? "수정 완료!" : "등록 완료!";
