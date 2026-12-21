@@ -174,14 +174,15 @@
     <div class="notice">
       <h2>등록 전에 꼭 확인해주세요</h2>
       <ul>
-        <li><b>시작하면 목표를 바꿀 수 없어요.</b> 12주 동안 끌고 갈 수 있는 목표로 정해주세요. 수정은 1월 3일(일)까지만 가능해요.</li>
+        <li><b>시작하면 목표를 바꿀 수 없어요.</b> 12주 동안 끌고 갈 수 있는 목표로 정해주세요.</li>
+        <li><b>수정하려면</b> 위쪽 <b>모두의 목표</b> 탭 → 내 카드의 <b>내 목표 수정</b> 버튼을 눌러주세요. 1월 3일(일)까지만 가능해요.</li>
         <li><b>인증방법 가이드</b>를 꼭 읽고 시작해주세요.</li>
       </ul>
     </div>
 
     <section class="card">
       <h2>이름</h2>
-      <p class="hint">성까지 붙여서 본명으로 적어주세요. 같은 이름으로 다시 제출하면 기존 목표가 수정돼요.</p>
+      <p class="hint">성까지 붙여서 본명으로 적어주세요.</p>
       <div class="field">
         <input type="text" id="name" placeholder="예) 김정혜" autocomplete="name">
       </div>
@@ -216,8 +217,8 @@
     </section>
 
     <section class="card">
-      <h2>2027년 목표</h2>
-      <p class="hint">2027년에 꼭 이루고 싶은 것을 자유롭게 적어주세요.</p>
+      <h2>16기 동안 목표</h2>
+      <p class="hint">16기 12주 동안 꼭 이루고 싶은 것을 자유롭게 적어주세요.</p>
       <div class="field">
         <textarea id="yearGoal" placeholder="예) 논문 초고 완성하기, 10km 마라톤 완주"></textarea>
       </div>
@@ -246,7 +247,7 @@
   <div id="done">
     <div class="big">🎉</div>
     <h2 id="doneTitle">등록 완료!</h2>
-    <p>목표가 잘 접수됐어요.<br>1월 3일까지는 같은 이름으로 다시 제출하면 수정돼요.<br>1월 4일에 만나요!</p>
+    <p>목표가 잘 접수됐어요.<br>수정하려면 모두의 목표 → 내 목표 수정을 눌러주세요.<br>(1월 3일까지 가능)<br>1월 4일에 만나요!</p>
     <button type="button" class="submit" id="doneListBtn">모두의 목표 보러가기</button>
   </div>
 
@@ -366,7 +367,7 @@ async function loadMembers(){
           <span class="mg-detail">${esc(g.detail)}</span>
           <span class="mg-count">주 ${esc(g.count)}회</span>
         </div>`).join("");
-      const yearHtml = m.yearGoal ? `<div class="member-year"><b>2027년 목표</b> · ${esc(m.yearGoal)}</div>` : "";
+      const yearHtml = m.yearGoal ? `<div class="member-year"><b>16기 동안 목표</b> · ${esc(m.yearGoal)}</div>` : "";
       card.innerHTML = `
         <div class="member-head">
           <span class="member-name">${esc(m.name)}</span>
