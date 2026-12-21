@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>바른생활루틴이들 15기 목표 등록</title>
+<title>바른생활루틴이들 16기 목표 등록</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -76,6 +76,13 @@
     background-repeat:no-repeat;background-position:right 14px center;
   }
 
+  /* ---------- 시작 전 확인 ---------- */
+  .notice{background:#FFF7DC;border-radius:20px;padding:20px;margin-bottom:16px}
+  .notice h2{font-size:17px;font-weight:900;margin-bottom:8px}
+  .notice ul{padding-left:20px}
+  .notice li{font-size:15px;margin-bottom:6px}
+  .notice li:last-child{margin-bottom:0}
+
   /* ---------- goal cards (등록 폼) ---------- */
   .goal{border:2px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px;position:relative}
   .goal.required{border-color:var(--yellow);background:#FFFDF4}
@@ -146,13 +153,13 @@
       <path d="M4 38C14 12 30 4 46 10C60 15 64 30 52 36C42 41 34 32 41 24C49 15 66 14 76 22"
         stroke="#FFD23F" stroke-width="3.5" stroke-linecap="round"/>
     </svg>
-    <div class="brand">바른생활루틴이들 15기</div>
+    <div class="brand">바른생활루틴이들 16기</div>
     <h1><span class="underline">목표 등록
       <svg viewBox="0 0 200 12" preserveAspectRatio="none" fill="none">
         <path d="M3 8C40 3 80 9 118 5C150 2 178 7 197 5" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/>
       </svg></span>
     </h1>
-    <p class="lead">15기 정식운영기간(12주) : 9/28-12/20 </p>
+    <p class="lead">16기 정식운영기간(12주) : 2027.1.4(월)~3.28(일)</p>
   </header>
 
   <div class="tabs">
@@ -164,9 +171,17 @@
   <div id="formView">
     <div class="edit-banner" id="editBanner"></div>
 
+    <div class="notice">
+      <h2>등록 전에 꼭 확인해주세요</h2>
+      <ul>
+        <li><b>시작하면 목표를 바꿀 수 없어요.</b> 12주 동안 끌고 갈 수 있는 목표로 정해주세요. 수정은 1월 3일(일)까지만 가능해요.</li>
+        <li><b>인증방법 가이드</b>를 꼭 읽고 시작해주세요.</li>
+      </ul>
+    </div>
+
     <section class="card">
       <h2>이름</h2>
-      <p class="hint">단톡방에서 쓰는 이름으로 적어주세요. 같은 이름으로 다시 제출하면 기존 목표가 수정돼요.</p>
+      <p class="hint">성까지 붙여서 본명으로 적어주세요. 같은 이름으로 다시 제출하면 기존 목표가 수정돼요.</p>
       <div class="field">
         <input type="text" id="name" placeholder="예) 김정혜" autocomplete="name">
       </div>
@@ -201,8 +216,8 @@
     </section>
 
     <section class="card">
-      <h2>2026년이 끝날 때까지</h2>
-      <p class="hint">올해 안에 꼭 이루고 싶은 것을 자유롭게 적어주세요.</p>
+      <h2>2027년 목표</h2>
+      <p class="hint">2027년에 꼭 이루고 싶은 것을 자유롭게 적어주세요.</p>
       <div class="field">
         <textarea id="yearGoal" placeholder="예) 논문 초고 완성하기, 10km 마라톤 완주"></textarea>
       </div>
@@ -210,7 +225,7 @@
 
     <section class="card">
       <h2>하고 싶은 말</h2>
-      <p class="hint">각오, 인사, 방장에게 전할 말 무엇이든 좋아요.</p>
+      <p class="hint">각오, 인사, 방장에게 전할 말 무엇이든 좋아요. 이 칸은 방장만 볼 수 있어요.</p>
       <div class="field">
         <textarea id="message" placeholder="이번 기수 화이팅!"></textarea>
       </div>
@@ -231,7 +246,7 @@
   <div id="done">
     <div class="big">🎉</div>
     <h2 id="doneTitle">등록 완료!</h2>
-    <p>목표가 잘 접수됐어요.<br>수정하고 싶으면 같은 이름으로 다시 제출하면 돼요.<br>9월 28일에 만나요!</p>
+    <p>목표가 잘 접수됐어요.<br>1월 3일까지는 같은 이름으로 다시 제출하면 수정돼요.<br>1월 4일에 만나요!</p>
     <button type="button" class="submit" id="doneListBtn">모두의 목표 보러가기</button>
   </div>
 
@@ -242,7 +257,7 @@
    ★ 여기만 수정하면 됩니다 ★
    Apps Script 배포 후 받은 웹 앱 URL을 아래 따옴표 안에 붙여넣기
 ================================================================ */
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtM8m8KdK3PfDDf4lh-YiR4GDSnVorqErVfA0C5dl4b8IDcX6qVL21zmAbTKYnra8/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8aa7kgqI0ugFB5XMokI9BrZWpChVx8_z7RRjuDA4CPV4s2wVl4qYXF3yD4JukK5s/exec";
 
 const FIELDS = ["공부","논문","어학","독서","기타"];
 const MAX_EXTRA = 6;
@@ -351,14 +366,15 @@ async function loadMembers(){
           <span class="mg-detail">${esc(g.detail)}</span>
           <span class="mg-count">주 ${esc(g.count)}회</span>
         </div>`).join("");
-      const yearHtml = m.yearGoal ? `<div class="member-year"><b>2026 목표</b> · ${esc(m.yearGoal)}</div>` : "";
+      const yearHtml = m.yearGoal ? `<div class="member-year"><b>2027년 목표</b> · ${esc(m.yearGoal)}</div>` : "";
       card.innerHTML = `
         <div class="member-head">
           <span class="member-name">${esc(m.name)}</span>
-          <button type="button" class="edit-btn">내 목표 수정</button>
+          ${out.locked ? "" : '<button type="button" class="edit-btn">내 목표 수정</button>'}
         </div>
         ${goalsHtml}${yearHtml}`;
-      card.querySelector(".edit-btn").onclick = ()=> startEdit(m);
+      const editBtn = card.querySelector(".edit-btn");
+      if(editBtn) editBtn.onclick = ()=> startEdit(m);
       memberList.appendChild(card);
     });
   }catch(err){
@@ -386,7 +402,7 @@ function startEdit(m){
   renumber();
 
   document.getElementById("yearGoal").value = m.yearGoal || "";
-  document.getElementById("message").value = m.message || "";
+  document.getElementById("message").value = "";
 
   editBanner.textContent = "✏️ " + (m.name||"") + " 님의 목표를 수정하고 있어요. 고친 뒤 맨 아래 버튼을 눌러주세요.";
   editBanner.classList.add("show");
@@ -431,6 +447,11 @@ submitBtn.onclick = async function(){
       })
     });
     const out = await res.json();
+    if(out.result === "locked"){
+      submitBtn.disabled = false;
+      submitBtn.textContent = isEdit ? "수정 저장하기" : "목표 등록하기";
+      return fail("이미 등록된 이름이에요. 16기가 시작돼서 목표를 바꿀 수 없어요. 문의는 방장(정혜)에게 해주세요!");
+    }
     if(out.result !== "ok") throw new Error(out.message || "저장 실패");
     document.getElementById("doneTitle").textContent = isEdit ? "수정 완료!" : "등록 완료!";
     formView.style.display = "none"; listView.style.display = "none";
